@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="AI генератор логотипов - бесплатный онлайн инструмент для создания профессиональных логотипов с помощью ИИ. Без регистрации, мгновенный результат." name="description"/>
+<meta content="ai генератор логотипов, ai генератор логотипов онлайн, ai генератор логотипов бесплатно, ai генератор логотипов для бизнеса, ai генератор логотипов генератор, лучший ai генератор логотипов, ai генератор логотипов 2024, ai генератор логотипов отзывы, как сделать ai генератор логотипов, ai генератор логотипов сервис" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<meta content="AI генератор логотипов - Бесплатный генератор" property="og:title"/>
+<meta content="Создайте профессиональный логотип за 10 секунд бесплатно с помощью ИИ" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://yuirew31-dot.github.io/ai-генератор-логотипов/" property="og:url"/>
+<title>AI генератор логотипов - Бесплатный генератор логотипов | ИИ-создание за 10 секунд</title>
+<link href="https://yuirew31-dot.github.io/ai-генератор-логотипов/" rel="canonical"/>
+<link href="style.css" rel="stylesheet"/>
+<script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "AI генератор логотипов",
+  "description": "AI генератор логотипов - бесплатный онлайн инструмент",
+  "url": "https://yuirew31-dot.github.io/ai-генератор-логотипов/"
+}
+    </script>
+<script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что это?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI генератор логотипов — это современный онлайн-инструмент, который позволяет быстро и бесплатно создавать качественные логотипы без опыта в дизайне."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Это бесплатно?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да! Вы можете создать логотип полностью бесплатно. Премиум-опции доступны для расширенных функций."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужны ли навыки дизайна?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Система работает на ИИ и делает всё автоматически. Вам нужно лишь описать идею."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Могу ли я использовать коммерчески?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, все созданные логотипы можно использовать в коммерческих целях без ограничений."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как скачать логотип?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "После генерации нажмите кнопку 'Скачать' и выберите нужный формат: PNG, SVG или PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как быстро генерируется логотип?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Генерация занимает 5-10 секунд. Результат сразу готов к скачиванию."
+      }
+    }
+  ]
+}
+    </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "AI генератор логотипов - Бесплатный генератор логотипов | ИИ-создание за 10 секунд", "url": "https://yuirew31-dot.github.io/"}</script></head>
+<body>
+<nav class="navbar">
+<div class="container">
+<a class="logo" href="/">AI генератор логотипов</a>
+<ul class="nav-links">
+<li><a href="#features">Возможности</a></li>
+<li><a href="#about">О сервисе</a></li>
+<li><a href="#faq">Вопросы</a></li>
+<li><a class="btn-nav" href="#generator">Попробовать бесплатно</a></li>
+</ul>
+<button class="mobile-menu" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+                ☰
+            </button>
+</div>
+</nav>
+<main>
+<section class="hero" id="hero">
+<div class="container">
+<h1>AI генератор логотипов: Создайте профессиональный логотип за 10 секунд</h1>
+<p class="hero-subtitle">Бесплатный онлайн-генератор на основе ИИ. Без регистрации, без водяных знаков, мгновенное скачивание в PNG и SVG.</p>
+<a class="btn btn-primary btn-large" href="#generator">Попробовать бесплатно</a>
+</div>
+</section>
+<section class="section generator-section" id="generator">
+<div class="container">
+<h2>Генератор логотипов</h2>
+<p>Введите название вашей компании или бренда и нажмите "Сгенерировать"</p>
+<div class="generator-form">
+<input class="input-field" id="company-name" placeholder="Название компании" type="text"/>
+<button class="btn btn-primary" onclick="generateLogo()">Сгенерировать</button>
+</div>
+<div class="logo-result" id="logo-result" style="display:none;">
+<canvas height="400" id="logo-canvas" width="400"></canvas>
+<div class="download-buttons">
+<button class="btn btn-secondary" onclick="downloadLogo('png')">Скачать PNG</button>
+<button class="btn btn-secondary" onclick="downloadLogo('svg')">Скачать SVG</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="features">
+<div class="container">
+<h2>Почему выбирают нас</h2>
+<div class="features-grid">
+<div class="feature-card">
+<div class="feature-icon">⚡</div>
+<h3>Бесплатно</h3>
+<p>Полностью бесплатный генератор без скрытых платежей и ограничений</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🔧</div>
+<h3>ИИ-технологии</h3>
+<p>Используем передовые алгоритмы для создания уникальных и профессиональных логотипов</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">⏱</div>
+<h3>Мгновенный результат</h3>
+<p>Получите готовый логотип за считанные секунды без регистрации</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">⭐</div>
+<h3>Высокое качество</h3>
+<p>Все логотипы в векторном формате, подходящем для печати и веба</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">📝</div>
+<h3>Без ограничений</h3>
+<p>Создавайте столько логотипов, сколько нужно, без лимитов</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🚀</div>
+<h3>Простота</h3>
+<p>Интуитивный интерфейс, понятный даже новичкам</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="about">
+<div class="container">
+<h2>О сервисе AI генератор логотипов</h2>
+<p>Наш ai генератор логотипов использует передовые технологии искусственного интеллекта для создания уникальных и профессиональных логотипов.</p>
+<p>Мы создали этот инструмент для предприниматели, дизайнеры, стартапы, маркетологи, которые хотят получить качественный логотип быстро и бесплатно.</p>
+<p>Просто введите название вашей компании, и система автоматически предложит десятки вариантов дизайна. Выберите понравившийся, настройте цвета и шрифт, и скачайте готовый файл.</p>
+</div>
+</section>
+<section class="section" id="faq">
+<div class="container">
+<h2>Часто задаваемые вопросы</h2>
+<div class="faq-list">
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    Что это?
+                    <span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+<p>AI генератор логотипов — это современный онлайн-инструмент, который позволяет быстро и бесплатно создавать качественные логотипы без опыта в дизайне.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    Это бесплатно?
+                    <span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+<p>Да! Вы можете создать логотип полностью бесплатно. Премиум-опции доступны для расширенных функций.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    Нужны ли навыки дизайна?
+                    <span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+<p>Нет. Система работает на ИИ и делает всё автоматически. Вам нужно лишь описать идею.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    Могу ли я использовать коммерчески?
+                    <span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+<p>Да, все созданные логотипы можно использовать в коммерческих целях без ограничений.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    Как скачать логотип?
+                    <span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+<p>После генерации нажмите кнопку 'Скачать' и выберите нужный формат: PNG, SVG или PDF.</p>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    Как быстро генерируется логотип?
+                    <span class="faq-icon">+</span>
+</button>
+<div class="faq-answer">
+<p>Генерация занимает 5-10 секунд. Результат сразу готов к скачиванию.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section cta-section" id="cta">
+<div class="container">
+<h2>Готовы создать свой логотип?</h2>
+<p>Присоединяйтесь к тысячам пользователей, которые уже создали свои логотипы с помощью нашего генератора.</p>
+<a class="btn btn-primary btn-large" href="#generator">Начать бесплатно</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="container">
+<p>© 2024 AI генератор логотипов. Все права защищены.</p>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

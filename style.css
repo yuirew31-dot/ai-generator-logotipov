@@ -1,0 +1,54 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#6366f1;--primary-dark:#4f46e5;--secondary:#10b981;--text:#1f2937;--text-light:#6b7280;--bg:#ffffff;--bg-alt:#f8fafc;--border:#e2e8f0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;color:var(--text);background:var(--bg)}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.navbar{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:1000;padding:15px 0}
+.navbar .container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.4rem;font-weight:700;color:var(--primary);text-decoration:none}
+.nav-links{display:flex;gap:25px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text);font-weight:500;transition:color .3s}
+.nav-links a:hover{color:var(--primary)}
+.btn-nav{background:var(--primary);color:#fff!important;padding:10px 20px;border-radius:8px}
+.btn-nav:hover{background:var(--primary-dark)}
+.mobile-menu{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer}
+.hero{padding:140px 0 80px;background:linear-gradient(135deg,#eef2ff 0%,#fff 100%);text-align:center}
+.hero h1{font-size:2.8rem;margin-bottom:20px;max-width:800px;margin-left:auto;margin-right:auto}
+.hero-subtitle{font-size:1.2rem;color:var(--text-light);max-width:600px;margin:0 auto 30px}
+.section{padding:80px 0}
+.section:nth-child(even){background:var(--bg-alt)}
+.section h2{font-size:2rem;margin-bottom:20px;text-align:center}
+.section>p{text-align:center;color:var(--text-light);max-width:700px;margin:0 auto 20px}
+.generator-section{background:var(--bg-alt)!important}
+.generator-form{display:flex;gap:10px;max-width:500px;margin:30px auto 0;justify-content:center;flex-wrap:wrap}
+.input-field{flex:1;min-width:250px;padding:15px 20px;border:2px solid var(--border);border-radius:8px;font-size:1rem}
+.input-field:focus{outline:none;border-color:var(--primary)}
+.logo-result{margin-top:30px;text-align:center}
+#logo-canvas{max-width:100%;border:1px solid var(--border);border-radius:12px;background:#fff}
+.download-buttons{margin-top:20px;display:flex;gap:10px;justify-content:center}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-top:30px}
+.feature-card{background:var(--bg);padding:30px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:transform .3s,box-shadow .3s}
+.feature-card:hover{transform:translateY(-4px);box-shadow:0 8px 16px rgba(0,0,0,0.1)}
+.feature-icon{font-size:2.2rem;margin-bottom:12px}
+.feature-card h3{font-size:1.15rem;margin-bottom:8px}
+.feature-card p{font-size:.95rem;color:var(--text-light)}
+.faq-list{max-width:750px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden}
+.faq-question{width:100%;padding:18px 20px;background:var(--bg);border:none;text-align:left;font-size:1.05rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-icon{font-size:1.3rem;transition:transform .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item.open .faq-answer{max-height:300px}
+.faq-answer p{padding:0 20px 18px;color:var(--text-light)}
+.cta-section{background:var(--primary)!important;text-align:center}
+.cta-section h2{color:#fff}
+.cta-section p{color:rgba(255,255,255,0.9)}
+.btn{display:inline-block;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;transition:all .3s;cursor:pointer;border:none}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.btn-secondary{background:var(--bg);color:var(--primary);border:2px solid var(--primary)}
+.btn-secondary:hover{background:var(--primary);color:#fff}
+.btn-large{padding:18px 40px;font-size:1.1rem}
+.cta-section .btn-primary{background:#fff;color:var(--primary)}
+.cta-section .btn-primary:hover{background:var(--bg-alt)}
+footer{background:var(--text);color:#fff;text-align:center;padding:25px 0}
+@media(max-width:768px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:20px;gap:15px;border-bottom:1px solid var(--border)}.nav-links.active{display:flex}.mobile-menu{display:block}.hero h1{font-size:1.8rem}.hero-subtitle{font-size:1rem}.features-grid{grid-template-columns:1fr}}
