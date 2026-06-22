@@ -1,51 +1,83 @@
-document.addEventListener('DOMContentLoaded',function(){
-    var nav=document.querySelector('.navbar');
-    window.addEventListener('scroll',function(){
-        nav.style.boxShadow=window.scrollY>50?'0 2px 10px rgba(0,0,0,0.1)':'none';
+
+var selectedStyle = 'modern minimalist';
+
+function selectStyle(style) {
+    selectedStyle = style;
+    document.getElementById('logo-style').value = style;
+    document.querySelectorAll('.style-card').forEach(function(c) { c.classList.remove('active'); });
+    event.currentTarget.classList.add('active');
+    document.getElementById('generator').scrollIntoView({behavior: 'smooth'});
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.navbar');
+    window.addEventListener('scroll', function() {
+        nav.style.boxShadow = window.scrollY > 50 ? '0 2px 10px rgba(0,0,0,0.1)' : 'none';
     });
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){
-        a.addEventListener('click',function(e){
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+        a.addEventListener('click', function(e) {
             e.preventDefault();
-            var t=document.querySelector(this.getAttribute('href'));
-            if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+            var t = document.querySelector(this.getAttribute('href'));
+            if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'});
         });
     });
-    var obs=new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-            if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}
+    var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
         });
-    },{threshold:0.1});
-    document.querySelectorAll('.feature-card,.faq-item').forEach(function(el){
-        el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .5s,transform .5s';
+    }, {threshold: 0.1});
+    document.querySelectorAll('.feature-card,.faq-item,.style-card,.step').forEach(function(el) {
+        el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity .5s,transform .5s';
         obs.observe(el);
     });
 });
 
-function generateLogo(){
-    var name=document.getElementById('company-name').value.trim();
-    if(!name){alert('Введите название компании');return}
-    var canvas=document.getElementById('logo-canvas');
-    var ctx=canvas.getContext('2d');
-    ctx.clearRect(0,0,400,400);
-    var colors=['#6366f1','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4'];
-    var bg=colors[Math.floor(Math.random()*colors.length)];
-    ctx.fillStyle=bg;
-    ctx.beginPath();ctx.arc(200,200,180,0,Math.PI*2);ctx.fill();
-    var initials=name.split(' ').map(function(w){return w[0]}).join('').substring(0,2).toUpperCase();
-    ctx.fillStyle='#fff';ctx.font='bold 100px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(initials,200,180);
-    ctx.font='bold 28px Arial';ctx.fillText(name.substring(0,20),200,260);
-    document.getElementById('logo-result').style.display='block';
+function generateLogo() {
+    var name = document.getElementById('company-name').value.trim();
+    if (!name) { alert('Please enter a brand name'); return; }
+
+    var style = document.getElementById('logo-style').value;
+    var result = document.getElementById('logo-result');
+    var loading = document.getElementById('loading');
+    var img = document.getElementById('logo-image');
+    var dlBtns = document.getElementById('download-buttons');
+    var genBtn = document.getElementById('generate-btn');
+
+    result.style.display = 'block';
+    loading.style.display = 'block';
+    img.style.display = 'none';
+    dlBtns.style.display = 'none';
+    genBtn.disabled = true;
+    genBtn.textContent = 'Generating...';
+
+    var seed = Math.floor(Math.random() * 999999);
+    var prompt = style + ' logo for ' + name + ', professional, centered, white background, high quality, 4k';
+    var encoded = encodeURIComponent(prompt);
+    var url = 'https://image.pollinations.ai/prompt/' + encoded + '?width=512&height=512&seed=' + seed + '&nologo=true';
+
+    img.onload = function() {
+        loading.style.display = 'none';
+        img.style.display = 'block';
+        dlBtns.style.display = 'flex';
+        genBtn.disabled = false;
+        genBtn.textContent = 'Generate Logo';
+    };
+    img.onerror = function() {
+        loading.innerHTML = '<p style="color:#ef4444">Generation failed. Please try again.</p>';
+        genBtn.disabled = false;
+        genBtn.textContent = 'Generate Logo';
+    };
+    img.src = url;
 }
 
-function downloadLogo(fmt){
-    var canvas=document.getElementById('logo-canvas');
-    if(fmt==='png'){
-        var a=document.createElement('a');a.download='logo.png';a.href=canvas.toDataURL('image/png');a.click();
-    }else{
-        var name=document.getElementById('company-name').value||'logo';
-        var svg='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><circle cx="200" cy="200" r="180" fill="#6366f1"/><text x="200" y="180" text-anchor="middle" fill="white" font-size="100" font-weight="bold" font-family="Arial">'+name.split(' ').map(function(w){return w[0]}).join('').substring(0,2).toUpperCase()+'</text><text x="200" y="260" text-anchor="middle" fill="white" font-size="28" font-weight="bold" font-family="Arial">'+name.substring(0,20)+'</text></svg>';
-        var blob=new Blob([svg],{type:'image/svg+xml'});
-        var a=document.createElement('a');a.download='logo.svg';a.href=URL.createObjectURL(blob);a.click();
-    }
+function downloadLogo() {
+    var img = document.getElementById('logo-image');
+    if (!img.src) return;
+    var a = document.createElement('a');
+    a.href = img.src;
+    a.download = 'logo-' + Date.now() + '.png';
+    a.target = '_blank';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
 }
